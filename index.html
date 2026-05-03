@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InTune - Pitch Training</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>InTune</h1>
+            <p>Pitch Training Practice</p>
+        </header>
+
+        <div class="game-board glass-panel">
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-label">Level</span>
+                    <span class="stat-value" id="level-display">1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Score</span>
+                    <span class="stat-value" id="score-display">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Diff</span>
+                    <span class="stat-value" id="diff-display">20 Hz</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Retries</span>
+                    <span class="stat-value" id="retries-display">1</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="settings-group">
+                    <label for="waveform-select">Synthesizer Sound</label>
+                    <div class="select-wrapper">
+                        <select id="waveform-select">
+                            <option value="sine">Sine Wave (Smooth)</option>
+                            <option value="sawtooth">Sawtooth (Buzzy)</option>
+                            <option value="square">Square Wave / PWM (Hollow)</option>
+                            <option value="triangle">Triangle Wave (Mellow)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="play-btn" class="primary-btn">
+                    <span class="icon">▶</span> Play Tones
+                </button>
+                <p id="status-message" class="status">Click Play to start listening.</p>
+            </div>
+
+            <div class="guess-actions disabled" id="action-panel">
+                <p class="prompt">Was the second tone...</p>
+                <div class="action-buttons">
+                    <button id="btn-higher" class="action-btn up">
+                        <span class="arrow">↑</span> Higher
+                    </button>
+                    <button id="btn-lower" class="action-btn down">
+                        <span class="arrow">↓</span> Lower
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="high-scores glass-panel">
+            <h2>High Scores</h2>
+            <ul id="high-score-list">
+                <!-- High scores will be injected here -->
+            </ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
